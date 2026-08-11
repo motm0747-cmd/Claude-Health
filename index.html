@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141413">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="특급 전사 체력검정 대비 · 린매스업 초개인화 트레이닝 기록 앱">
+<title>Claude Health — 초개인화 트레이닝</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── Sidebar / Nav ─────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.8 6.6a5.5 5.5 0 0 0-9.3-2.9l-.5.5-.5-.5a5.5 5.5 0 1 0-7.8 7.8l8.3 8.3 8.3-8.3a5.5 5.5 0 0 0 1.5-4.9Z"/>
+          <path d="M2.5 12.4h4.2l1.6-3 2.6 6 2-4.2 1.3 1.2h5.3"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>Claude Health</strong>
+        <span id="brandSub">특급 전사 프로젝트</span>
+      </div>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <g id="i-dashboard"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></g>
+      <g id="i-goals"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></g>
+      <g id="i-log"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H16l4 4v10.5A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5Z"/><path d="M8 11h8M8 15h5"/></g>
+      <g id="i-test"><path d="M7 4h10v4a5 5 0 0 1-10 0Z"/><path d="M17 5.5h2.5V7a3 3 0 0 1-3 3M7 5.5H4.5V7a3 3 0 0 0 3 3"/><path d="M12 13v4M8.5 20h7"/></g>
+      <g id="i-body"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17"  fill="currentColor" stroke="none" opacity=".35"/></g>
+      <g id="i-analytics"><path d="M4 19.5h16"/><path d="M6.5 16V10M11 16V5.5M15.5 16v-4M20 16V8"/></g>
+      <g id="i-coach"><path d="m12 3 2.2 5.3L20 10l-5.8 1.7L12 17l-2.2-5.3L4 10l5.8-1.7Z"/><path d="M18.5 16.5 19.4 19l2.1.8-2.1.8-.9 2.4"/></g>
+      <g id="i-settings"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.3a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-2.8-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.4 14h-.2a2 2 0 1 1 0-4h.2a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 3.4v-.2a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7h.3a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.3 1Z"/></g>
+    </defs></svg>
+
+    <nav class="nav" id="nav" aria-label="주 메뉴">
+      <button class="nav-item" data-route="dashboard"><svg class="ni" viewBox="0 0 24 24"><use href="#i-dashboard"/></svg> 대시보드</button>
+      <button class="nav-item" data-route="goals"><svg class="ni" viewBox="0 0 24 24"><use href="#i-goals"/></svg> 목표 설정</button>
+      <button class="nav-item" data-route="log"><svg class="ni" viewBox="0 0 24 24"><use href="#i-log"/></svg> 운동 기록</button>
+      <button class="nav-item" data-route="test"><svg class="ni" viewBox="0 0 24 24"><use href="#i-test"/></svg> 체력검정</button>
+      <button class="nav-item" data-route="body"><svg class="ni" viewBox="0 0 24 24"><use href="#i-body"/></svg> 신체 · 컨디션</button>
+      <button class="nav-item" data-route="analytics"><svg class="ni" viewBox="0 0 24 24"><use href="#i-analytics"/></svg> 분석</button>
+      <button class="nav-item" data-route="coach"><svg class="ni" viewBox="0 0 24 24"><use href="#i-coach"/></svg> AI 코치</button>
+      <button class="nav-item" data-route="settings"><svg class="ni" viewBox="0 0 24 24"><use href="#i-settings"/></svg> 설정</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="dday-chip" id="ddayChip" title="입대일까지 남은 기간">
+        <span class="dday-label">입대까지</span>
+        <span class="dday-value" id="ddayValue">—</span>
+      </div>
+      <button class="ghost-btn" id="themeToggle" title="테마 전환">
+        <svg class="ni" viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round">
+          <circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" stroke="none"/>
+        </svg>테마 전환</button>
+    </div>
+  </aside>
+
+  <!-- ── Main ──────────────────────────────────────────────────── -->
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuBtn" aria-label="메뉴 열기">☰</button>
+      <div class="topbar-title">
+        <h1 id="pageTitle">대시보드</h1>
+        <p id="pageSub">오늘의 상태와 특급 달성 진행률</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-quiet" id="quickLogBtn">＋ 빠른 기록</button>
+      </div>
+    </header>
+
+    <div class="view" id="view" role="region" aria-live="polite"></div>
+
+    <footer class="foot">
+      <span>모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</span>
+      <span class="dot">·</span>
+      <span>의학적 조언이 아닙니다. 통증·이상 증상 시 전문가와 상담하세요.</span>
+    </footer>
+  </main>
+
+  <div class="scrim" id="scrim"></div>
+</div>
+
+<!-- ── Modal host ───────────────────────────────────────────────── -->
+<div class="modal-host" id="modalHost" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal" role="dialog" aria-modal="true">
+    <header class="modal-head">
+      <h2 id="modalTitle">제목</h2>
+      <button class="icon-btn" data-close aria-label="닫기">✕</button>
+    </header>
+    <div class="modal-body" id="modalBody"></div>
+    <footer class="modal-foot" id="modalFoot"></footer>
+  </div>
+</div>
+
+<div class="toast-host" id="toastHost"></div>
+
+<script src="assets/js/util.js"></script>
+<script src="assets/js/standards.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/chart.js"></script>
+<script src="assets/js/analytics.js"></script>
+<script src="assets/js/coach.js"></script>
+<script src="assets/js/views.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

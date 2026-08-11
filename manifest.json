@@ -1,0 +1,14 @@
+{
+  "name": "Claude Health — 초개인화 트레이닝",
+  "short_name": "Claude Health",
+  "description": "군 체력검정 특급 대비 + 린매스업 트레이닝 기록 앱",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141413",
+  "theme_color": "#141413",
+  "lang": "ko",
+  "icons": [
+    { "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
